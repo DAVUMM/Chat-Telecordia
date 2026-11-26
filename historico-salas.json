@@ -1,0 +1,30 @@
+{
+  "geral": [
+    {
+      "nome": "kkk",
+      "texto": "aura",
+      "foto": "",
+      "timestamp": 1795716058172
+    },
+    {
+      "nome": "davi",
+      "texto": "oi",
+      "foto": "",
+      "timestamp": 1795716123967
+    }
+  ],
+  "meu chat": [
+    {
+      "nome": "davi",
+      "texto": "aura",
+      "foto": "",
+      "timestamp": 1795716138332
+    },
+    {
+      "nome": "kkk",
+      "texto": "laura",
+      "foto": "",
+      "timestamp": 1795716147853
+    }
+  ]
+}

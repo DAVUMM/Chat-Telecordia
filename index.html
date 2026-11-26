@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telecordia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="entrada" class="entrada-tela entrada-nova">
+    <div class="entrada-layout">
+      <div class="entrada-conteudo">
+        <div class="marca marca-grande">T</div>
+        <div class="selo">COMUNICAÇÃO • COLABORAÇÃO • CONEXÃO</div>
+        <h1>Ideias melhores<br><span>começam juntas.</span></h1>
+        <p class="entrada-descricao">O Telecordia aproxima sua equipe. Converse, compartilhe novidades e mantenha todo mundo conectado — de onde estiver.</p>
+        <div class="entrada-beneficios">
+          <div class="beneficio"><span class="beneficio-icone">✦</span><div><strong>Conversa em tempo real</strong><small>Mensagens rápidas para o dia a dia.</small></div></div>
+          <div class="beneficio"><span class="beneficio-icone">↗</span><div><strong>Equipe sempre conectada</strong><small>Colaboração mesmo trabalhando à distância.</small></div></div>
+        </div>
+        <div class="entrada-formulario entrada-form-nova">
+          <label for="nome">Escolha seu nome para começar</label>
+          <input id="nome" type="text" maxlength="24" placeholder="Como a equipe conhece você?" autocomplete="nickname">
+          <button class="botao-principal" onclick="entrar()">Entrar no Telecordia <span>→</span></button>
+          <small class="entrada-nota">Sem senha. É só escolher seu nome e entrar.</small>
+        </div>
+      </div>
+      <div class="entrada-visual">
+        <div class="visual-fundo"></div>
+        <div class="visual-imagem" role="img" aria-label="Equipe trabalhando e colaborando"></div>
+        
+      </div>
+    </div>
+  </section>
+
+  <main id="app" class="app" hidden>
+    <aside class="barra-conversas">
+      <div class="workspace"><span class="workspace-logo">T</span><div><strong>Telecordia</strong><small>Chat interno</small></div></div>
+      <div class="secao-titulo sala-titulo">CONVERSAS <button class="nova-conversa" onclick="criarNovaConversa()" title="Começar nova conversa">＋</button></div>
+      <div id="lista-salas"><button class="conversa ativa" data-sala="geral" onclick="selecionarSala('geral')"><span class="canal-icone">✉</span><span>Geral</span></button></div>
+      <div class="secao-titulo">ATALHOS</div>
+      <button class="conversa" onclick="abrirConfiguracoes()"><span class="canal-icone"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="m19.4 13.8 1.1 1.9-2 2-1.9-1.1a7.5 7.5 0 0 1-1.5.6l-.5 2.2h-2.8l-.5-2.2a7.5 7.5 0 0 1-1.5-.6L5.9 17.7l-2-2L5 13.8a7.5 7.5 0 0 1-.6-1.5l-2.2-.5V9l2.2-.5A7.5 7.5 0 0 1 5 7L3.9 5.1l2-2L7.8 4.2a7.5 7.5 0 0 1 1.5-.6L9.8 1.4h2.8l.5 2.2a7.5 7.5 0 0 1 1.5.6l1.9-1.1 2 2L17.9 7a7.5 7.5 0 0 1 .6 1.5l2.2.5v2.8l-2.2.5a7.5 7.5 0 0 1-.6 1.5Z"/></svg></span>Configurações</button>
+      <div class="perfil-rodape">
+        <img id="avatar-mini" class="avatar" src="" alt="Foto de perfil">
+        <div class="perfil-texto"><strong id="nome-mini">Usuário</strong><small>Online</small></div>
+        <button class="icone-botao" title="Configurações" onclick="abrirConfiguracoes()">⚙</button>
+      </div>
+    </aside>
+
+
+    <section class="chat-area">
+      <header class="chat-topo"><div class="topo-titulo"><span class="hashtag">✉</span><strong id="titulo-sala">Geral</strong></div><div class="topo-status">Conversa da equipe</div><div class="topo-acoes"><button class="botao-fundo" onclick="alternarPaletaFundo()" title="Mudar fundo da conversa">◐ Fundo</button><div id="paleta-fundo" class="paleta-fundo" hidden><span>Escolha o fundo</span><button aria-label="Fundo azul claro" onclick="mudarFundo('azul')" style="background:#dce6ee"></button><button aria-label="Fundo branco" onclick="mudarFundo('branco')" style="background:#ffffff"></button><button aria-label="Fundo cinza" onclick="mudarFundo('cinza')" style="background:#e3e3e3"></button><button aria-label="Fundo verde claro" onclick="mudarFundo('verde')" style="background:#d9f0e4"></button><button aria-label="Fundo lilás" onclick="mudarFundo('lilas')" style="background:#e8ddf7"></button></div></div></header>
+      <div id="mensagens" class="mensagens"><button id="ver-anteriores" class="ver-anteriores" onclick="verMensagensAnteriores()" hidden>↑ Ver mensagens anteriores</button><div class="boas-vindas"><div class="hashtag-grande">#</div><h2>Bem-vindo ao chat-geral!</h2><p>Este é o começo do canal. Envie uma mensagem para conversar com a equipe.</p></div></div>
+      <form class="caixa-envio" onsubmit="enviarMensagem(event)"><input id="texto" type="text" placeholder="Conversar em #chat-geral" autocomplete="off"><button class="enviar" type="submit" aria-label="Enviar mensagem">➤</button></form>
+    </section>
+  </main>
+
+
+  <div id="modal-config" class="modal-fundo" hidden>
+    <section class="modal-config">
+      <button class="fechar-modal" onclick="fecharConfiguracoes()" aria-label="Fechar">×</button>
+      <h2>Configurações do perfil</h2><p class="modal-subtitulo">Personalize sua conta</p>
+      <div class="foto-config"><img id="avatar-grande" src="" alt="Sua foto de perfil"><div><label class="botao-secundario" for="foto">Alterar foto</label><input id="foto" type="file" accept="image/*" hidden><small>Escolha uma imagem do seu dispositivo.</small></div></div>
+      <label for="nome-novo">Nome de usuário</label><input id="nome-novo" type="text" maxlength="24" placeholder="Seu nome">
+      <p class="config-aviso">Neste chat não existe cadastro ou senha. Você pode personalizar sua foto e nome de exibição.</p>
+      <div class="modal-acoes"><button class="botao-secundario" onclick="fecharConfiguracoes()">Cancelar</button><button class="botao-principal" onclick="salvarConfiguracoes()">Salvar alterações</button></div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
